@@ -1,0 +1,102 @@
+name: nexus
+
+# Publishes a release to Nexus Mods: new file version, changelog and page description.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      dry_run:
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.0.0 (empty = latest release)
+        type: string
+      dry_run:
+        description: Only check, write nothing to Nexus Mods
+        type: boolean
+        default: true
+  # a changed page text is published when it reaches main
+  push:
+    branches: [main]
+    paths: [nexus/description.bbcode]
+  # pull requests only check
+  pull_request:
+    paths: [nexus/**, .github/nexus/**, .github/workflows/nexus.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus
+
+jobs:
+  nexus:
+    # pull requests from forks get no secrets
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' && (github.event_name == 'push' && inputs.tag == '' || inputs.dry_run == false) }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the release
+        id: release
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          tag="${INPUT_TAG:-$(gh release view --json tagName -q .tagName)}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check the mod page
+        id: plan
+        run: node .github/nexus/nexus.mjs plan
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          TAG: ${{ steps.release.outputs.tag }}
+
+      # a push of the page text alone never uploads files
+      - name: Download the release zip
+        id: zip
+        if: github.event_name != 'push' || inputs.tag != ''
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release download "$TAG" -p '*.zip' -D release
+          echo "file=$(ls release/*.zip)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the new file version
+        if: env.PUBLISH == 'true' && steps.zip.outputs.file != '' && steps.plan.outputs.upload == 'true'
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.plan.outputs.file_id }}
+          mod_id: ${{ steps.plan.outputs.mod_id }}
+          filename: ${{ steps.zip.outputs.file }}
+          version: ${{ steps.plan.outputs.version }}
+          display_name: ${{ steps.plan.outputs.name }}
+          description: ${{ steps.plan.outputs.summary }}
+          changelog: ${{ steps.plan.outputs.changelog }}
+          category: main
+          archive_existing_version: true
+          primary_mod_manager_download: true
+          allow_mod_manager_download: true
+          update_mod_version: true
+
+      - name: Sync the page description
+        run: node .github/nexus/nexus.mjs text
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+
+      - name: Keep the previous description
+        if: env.PUBLISH == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-description-before
+          path: nexus-description-before.bbcode
