@@ -2,6 +2,8 @@
 
 ![FFR_Regen](https://raw.githubusercontent.com/sbstnmrwld/FFR_Regen/main/docs/banner.jpg)
 
+**[Download on Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/384)** · [GitHub releases](https://github.com/sbstnmrwld/FFR_Regen/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
+
 HP and MP regeneration in battle for **FINAL FANTASY RESONANCE**, as a [MogHub](https://github.com/jesus-seijas-sp/ffr-moghub) plugin.
 
 HP and MP can come back with every normal attack or at the start of each character's turn. The game handles the regeneration itself, so you get its own green numbers, bars and animations, with no overlay and no forced UI writes.
@@ -28,12 +30,21 @@ Menu and messages are translated into English, German, French, Spanish, Japanese
 
 ## Installation
 
-1. Install UE4SS and MogHub as their own instructions describe.
-2. Download `FFR_Regen-<version>.zip` from the [latest release](https://github.com/sbstnmrwld/FFR_Regen/releases/latest) and extract it into
-   your `FINAL FANTASY RESONANCE` game folder (the zip already contains the path `FFRS\Binaries\Win64\ue4ss\Mods\`). With Vortex, install the zip as a mod and deploy.
-3. Start the game. The plugin appears under **Mods** in the main menu.
+Install UE4SS and MogHub first, as their own instructions describe.
 
-To uninstall, switch the plugin off in the Mods menu or delete the folder. The mod never writes to your save.
+### With Vortex
+
+1. Download the mod from [Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/384) or `FFR_Regen-<version>.zip` from the [latest release](https://github.com/sbstnmrwld/FFR_Regen/releases/latest).
+2. Install it in Vortex and deploy.
+
+### Manual
+
+1. Download `FFR_Regen-<version>.zip` from the [latest release](https://github.com/sbstnmrwld/FFR_Regen/releases/latest).
+2. Extract it into your `FINAL FANTASY RESONANCE` game folder (the zip already contains the path `FFRS\Binaries\Win64\ue4ss\Mods\`).
+
+Start the game. The plugin appears under **Mods** in the main menu.
+
+To uninstall, remove the mod in Vortex or delete the folder. The mod never writes to your save.
 
 ## How it works
 
@@ -43,7 +54,7 @@ The plugin only edits the game's data tables at run time. Nothing is saved, and 
 - **Normal attack:** every playable unit's `<name>_通常攻撃` and `<name>_簡易通常攻撃` skills get the effect in a free effect slot, targeting the attacker.
 - **Turn start:** the effect is shaped like the game's own "オートリジェネ" / "毎ターンMP3％回復" passives (timing *ActionBegin*, no end). It is carried by passive skill 1032, an enemy-only counter talk that no unit or item uses, and that passive is appended to every playable unit's `UNIT_PARAMETER.passiveSkillList`.
 
-## Limitations
+## Known limitations
 
 - Battle only, no regeneration while walking.
 - The game has no HP/MP threshold condition, so "only below X %" is not possible with native effects.
