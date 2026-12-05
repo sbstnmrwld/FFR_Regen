@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/tpnx/FFR_Regen/compare/v1.1.1...v1.1.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* use tpnx as the only author name ([#9](https://github.com/tpnx/FFR_Regen/issues/9)) ([4d388be](https://github.com/tpnx/FFR_Regen/commit/4d388be9959ee24f49156479bd1afbfdc326e414))
+
 ## [1.1.1](https://github.com/tpnx/FFR_Regen/compare/v1.1.0...v1.1.1) (2026-12-05)
 
 
