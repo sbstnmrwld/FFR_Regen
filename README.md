@@ -1,5 +1,7 @@
 # FFR_Regen
 
+![FFR_Regen](https://raw.githubusercontent.com/sbstnmrwld/FFR_Regen/main/docs/banner.jpg)
+
 HP and MP regeneration in battle for **FINAL FANTASY RESONANCE**, as a [MogHub](https://github.com/jesus-seijas-sp/ffr-moghub) plugin.
 
 HP and MP can come back with every normal attack or at the start of each character's turn. The game handles the regeneration itself, so you get its own green numbers, bars and animations, with no overlay and no forced UI writes.
@@ -52,7 +54,8 @@ This mod was made by sbstnmrwld aka tpnx with the help of AI: [Claude Code](http
 
 - **AI-generated:** the Lua code, the menu translations in `lang/` and this README, written by Claude based on sbstnmrwld's design and requests.
 - **Done by a human:** the feature design, decisions and testing in the game, all by sbstnmrwld.
-- **Not included:** AI-generated images, audio, voices or models. The mod only uses the game's own data and visuals.
+- **Images:** the banner at the top of this README and the header and title images of the mod page were created with Claude Code: a drawn emblem and text over a blurred game screenshot.
+- **Not included:** the mod files contain no AI-generated images, audio, voices or models. The mod only uses the game's own data and visuals.
 
 Commits made with AI help name Claude as co-author.
 
