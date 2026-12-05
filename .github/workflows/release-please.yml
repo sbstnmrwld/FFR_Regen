@@ -26,5 +26,5 @@ jobs:
         run: |
           name="${GITHUB_REPOSITORY#*/}"
           zip="$name-${TAG#v}.zip"
-          git archive --format=zip --prefix="$name/" -o "$zip" HEAD
+          git archive --format=zip --prefix="FFRS/Binaries/Win64/ue4ss/Mods/$name/" -o "$zip" HEAD
           gh release upload "$TAG" "$zip" --clobber
