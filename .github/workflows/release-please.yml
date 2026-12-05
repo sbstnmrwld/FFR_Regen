@@ -11,6 +11,9 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: release
@@ -28,3 +31,11 @@ jobs:
           zip="$name-${TAG#v}.zip"
           git archive --format=zip --prefix="FFRS/Binaries/Win64/ue4ss/Mods/$name/" -o "$zip" HEAD
           gh release upload "$TAG" "$zip" --clobber
+
+  nexus:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/nexus.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets: inherit
