@@ -42,6 +42,7 @@ function normalize(text) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&(amp|lt|gt|quot|apos);/g, (_, n) => named[n])
     .replace(/[ \t]+$/gm, "")
+    .replace(/\[\/list\]\n+/g, "[/list]") // the website editor drops line breaks after lists
     .trim();
 }
 
