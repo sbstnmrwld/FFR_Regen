@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/sbstnmrwld/FFR_Regen/compare/v1.1.0...v1.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* put the full game path into the release zip so Vortex installs it correctly ([#3](https://github.com/sbstnmrwld/FFR_Regen/issues/3)) ([d94bbc2](https://github.com/sbstnmrwld/FFR_Regen/commit/d94bbc2de9c4e17b9cff4eaaa66b4a5c25f62f96))
+
 ## [1.1.0](https://github.com/sbstnmrwld/FFR_Regen/compare/v1.0.0...v1.1.0) (2026-11-27)
 
 
