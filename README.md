@@ -28,7 +28,7 @@ Menu and messages are translated into English, German, French, Spanish, Japanese
 
 1. Install UE4SS and MogHub as their own instructions describe.
 2. Download `FFR_Regen-<version>.zip` from the [latest release](https://github.com/sbstnmrwld/FFR_Regen/releases/latest) and extract it into
-   `FINAL FANTASY RESONANCE\FFRS\Binaries\Win64\ue4ss\Mods\`
+   your `FINAL FANTASY RESONANCE` game folder (the zip already contains the path `FFRS\Binaries\Win64\ue4ss\Mods\`). With Vortex, install the zip as a mod and deploy.
 3. Start the game. The plugin appears under **Mods** in the main menu.
 
 To uninstall, switch the plugin off in the Mods menu or delete the folder. The mod never writes to your save.
@@ -48,7 +48,7 @@ The plugin only edits the game's data tables at run time. Nothing is saved, and 
 
 ## AI disclosure
 
-This mod was made by sbstnmrwld with the help of AI: [Claude Code](https://claude.com/claude-code) by Anthropic.
+This mod was made by sbstnmrwld aka tpnx with the help of AI: [Claude Code](https://claude.com/claude-code) by Anthropic.
 
 - **AI-generated:** the Lua code, the menu translations in `lang/` and this README, written by Claude based on sbstnmrwld's design and requests.
 - **Done by a human:** the feature design, decisions and testing in the game, all by sbstnmrwld.
